@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORYA SCANNER PRO 2026 — Reports</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body>
+<script src="app.js"></script>
+<script>
+const c=ORYA.build("reports","nav.reports");
+c.innerHTML=`<section class="glass-card"><div class="section-heading"><h2>◫ Security Reports</h2><div class="no-print" style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" id="cBtn">CSV</button><button class="btn btn-ghost btn-sm" id="pBtn">Print</button></div></div>
+<canvas id="cv" class="chart-canvas" width="880" height="250"></canvas></section>`;
+const h=ORYA.getHist(),s=h.filter(x=>x.riskLevel==="safe").length,m=h.filter(x=>x.riskLevel==="suspicious").length,d=h.filter(x=>x.riskLevel==="danger").length,mx=Math.max(1,s,m,d),ctx=cv.getContext("2d");
+[["Low Risk",s,"#34d399"],["Suspicious",m,"#fbbf24"],["High Risk",d,"#fb7185"]].forEach((b,i)=>{const bh=(b[1]/mx)*170,x=120+i*240,y=210-bh;ctx.fillStyle=b[2];ctx.fillRect(x,y,110,Math.max(4,bh));ctx.fillStyle="#fff";ctx.font="bold 14px sans-serif";ctx.textAlign="center";ctx.fillText(b[1],x+55,y-8);ctx.fillStyle="#cbd5e1";ctx.fillText(b[0],x+55,232);});
+cBtn.onclick=ORYA.expCsv;pBtn.onclick=()=>window.print();
+</script></body></html>
