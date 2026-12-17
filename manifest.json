@@ -1,1 +1,26 @@
 {"name":"ORYA SCANNER PRO 2026","short_name":"ORYA","start_url":"./index.html","display":"standalone","background_color":"#040914","theme_color":"#062c22"}
+{
+  "name": "ORYA SCANNER PRO 2026 — Cyber Emerald",
+  "short_name": "ORYA Scanner",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050807",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23062c22'/%3E%3Cpolygon points='96,20 166,60 166,132 96,172 26,132 26,60' fill='none' stroke='%2334d399' stroke-width='9'/%3E%3Ctext x='96' y='112' text-anchor='middle' fill='%23ffffff' font-size='56' font-family='sans-serif' font-weight='bold'%3EAO%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23062c22'/%3E%3Cpolygon points='256,52 442,158 442,354 256,460 70,354 70,158' fill='none' stroke='%236ee7b7' stroke-width='20'/%3E%3Ctext x='256' y='296' text-anchor='middle' fill='%23ffffff' font-size='144' font-family='sans-serif' font-weight='bold'%3EAO%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
