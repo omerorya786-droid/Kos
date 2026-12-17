@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORYA SCANNER PRO 2026 — Scanner</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body>
+<script src="app.js"></script>
+<script>
+const c=ORYA.build("scanner","nav.scanner");
+c.innerHTML=`<div class="honesty-banner"><span>ⓘ</span><p data-i18n="hn"></p></div>
+<section class="glass-card mt-18">
+  <div class="section-heading"><h2>⌖ URL Scanner (0–100)</h2><span class="section-tag">Local Heuristics</span></div>
+  <form id="sForm" class="input-group"><input id="uInp" class="cyber-input" placeholder="https://example.com" required><button class="btn btn-primary" id="sBtn">Start Scan</button></form>
+  <div class="scan-stage" id="stage"><div class="scan-beam"></div><div id="ph" style="color:var(--mut)">Ready to inspect a URL.</div>
+    <div id="res" style="display:none"><div class="score-ring-wrap"><div class="score-center-text"><svg class="score-svg" viewBox="0 0 120 120"><circle class="score-track" cx="60" cy="60" r="52"/><circle class="score-progress" id="ring" cx="60" cy="60" r="52"/></svg><div class="score-number-box"><div class="score-num" id="sNum">0</div><div class="score-outof">/100</div></div></div>
+    <div><span id="rPill" class="risk-pill safe"></span><div class="url-mono mt-14" id="rUrl"></div></div></div><ul class="finding-list mt-18" id="fList"></ul></div>
+  </div>
+</section>
+<section class="glass-card mt-18"><div class="section-heading"><h2>▦ QR Code Scanner</h2><span class="section-tag">Image Upload</span></div><input type="file" id="qrInp" accept="image/*" class="cyber-input"><div id="qrOut" class="stat-note mt-14"></div></section>`;
+const CIRC=2*Math.PI*52;
+const run=(u)=>{
+  if(!ORYA.valUrl(u).valid)return ORYA.toast("Enter a valid URL");
+  stage.classList.add("scanning");sBtn.disabled=true;
+  setTimeout(()=>{
+    const r=ORYA.analyze(u),p=ORYA.I18N[ORYA.getLang()];stage.classList.remove("scanning");sBtn.disabled=false;ORYA.addRec(r);
+    ph.style.display="none";res.style.display="block";ring.style.strokeDashoffset=CIRC-(r.score/100)*CIRC;
+    ring.style.stroke=r.riskLevel==="safe"?"#34d399":r.riskLevel==="suspicious"?"#fbbf24":"#fb7185";
+    sNum.textContent=r.score;rPill.className="risk-pill "+r.riskLevel;rPill.textContent=p.risk[r.riskLevel];rUrl.textContent=ORYA.maskUrl(r.url);
+    fList.innerHTML=r.findings.map(f=>`<li class="finding-item">• ${f.t}</li>`).join("");
+  },750);
+};
+sForm.onsubmit=e=>{e.preventDefault();run(uInp.value);};
+qrInp.onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if("BarcodeDetector"in window){try{const d=await new BarcodeDetector({formats:["qr_code"]}).detect(await createImageBitmap(f));if(d[0]?.rawValue){uInp.value=d[0].rawValue;qrOut.textContent="QR Extracted: "+d[0].rawValue;run(d[0].rawValue);return;}}catch{}}qrOut.textContent="Paste URL manually if browser lacks BarcodeDetector.";};
+</script></body></html>
