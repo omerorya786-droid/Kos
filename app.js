@@ -64,3 +64,160 @@
   if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   window.ORYA={K,I18N,TIPS,getLang,setLang,applyPrefs,toast,getHist,addRec,delRec,clearHist,maskUrl,valUrl,analyze,expCsv,expJson,genPwd,build};
 })();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+const ORYA_THEME_FONTS = {
+  "theme-emerald-black": { font: "'Vazirmatn', system-ui, sans-serif", color: "#34d399" },
+  "theme-red-black": { font: "'Cairo', 'Vazirmatn', sans-serif", color: "#f87171" },
+  "theme-blue-black": { font: "'Rubik', 'Vazirmatn', sans-serif", color: "#60a5fa" }
+};
+
+const ORYA_FONT_OPTIONS = [
+  { label: "وزیرمتن (Vazirmatn — سبز زمردی)", value: "'Vazirmatn', system-ui, sans-serif", color: "#34d399" },
+  { label: "کایرو (Cairo — سرخ گرم)", value: "'Cairo', 'Vazirmatn', sans-serif", color: "#f87171" },
+  { label: "روبیک (Rubik — آبی سایبری)", value: "'Rubik', 'Vazirmatn', sans-serif", color: "#60a5fa" },
+  { label: "سیستم استاندارد (System Sans)", value: "system-ui, -apple-system, sans-serif", color: "#fbbf24" }
+];
+
+const ORYA_ABOUT_TRANSLATIONS = {
+  fa: {
+    aboutTitle: "درباره ORYA SCANNER PRO 2026",
+    aboutSubtitle: "ابزار تحلیل محلی ساختار URL، بررسی ریسک و تولید رمز عبور امن",
+    aboutCreatorLabel: "سازنده و تیم:",
+    aboutCreatorValue: "Abdulbayes Orya — تیم ORYA",
+    aboutEngineTitle: "موتور تحلیل محلی",
+    aboutEngineDesc: "تمام بررسی‌ها به صورت محلی در مرورگر شما انجام می‌شود و هیچ داده‌ای به سرور خارجی ارسال نمی‌گردد.",
+    aboutPrivacyTitle: "حریم خصوصی و امنیت",
+    aboutPrivacyDesc: "تاریخچه اسکن‌ها و تنظیمات فقط در حافظه محلی مرورگر (localStorage) نگهداری می‌شوند."
+  },
+  ps: {
+    aboutTitle: "د ORYA SCANNER PRO 2026 په اړه",
+    aboutSubtitle: "د URL جوړښت محلي تحلیل، د خطر ارزونه او د خوندي پټنوم جوړوونکی",
+    aboutCreatorLabel: "جوړوونکی او ټیم:",
+    aboutCreatorValue: "Abdulbayes Orya — د ORYA ټیم",
+    aboutEngineTitle: "د محلي تحلیل انجن",
+    aboutEngineDesc: "ټولې څېړنې ستاسو په براوزر کې په محلي ډول ترسره کېږي او هېڅ معلومات بهرني سرور ته نه لېږل کېږي.",
+    aboutPrivacyTitle: "محرمیت او امنیت",
+    aboutPrivacyDesc: "د سکن تاریخچه او تنظیمات یوازې د براوزر په محلي حافظه کې ساتل کېږي."
+  },
+  en: {
+    aboutTitle: "About ORYA SCANNER PRO 2026",
+    aboutSubtitle: "Local URL heuristic analyzer, risk checker, and secure password generator",
+    aboutCreatorLabel: "Creator & Team:",
+    aboutCreatorValue: "Abdulbayes Orya — ORYA Team",
+    aboutEngineTitle: "Local Analysis Engine",
+    aboutEngineDesc: "All checks run locally inside your browser without sending data to external servers.",
+    aboutPrivacyTitle: "Privacy & Security",
+    aboutPrivacyDesc: "Scan history and preferences stay stored locally in your browser."
+  }
+};
+
+function applyOryaFont(fontValue, accentColor) {
+  document.documentElement.style.setProperty("--font-active", fontValue);
+  if (accentColor) {
+    document.documentElement.style.setProperty(
+      "--font-color-grad",
+      `linear-gradient(90deg, #ffffff, ${accentColor}, #38bdf8)`
+    );
+    const iconEl = document.getElementById("oryaSidebarFontIcon");
+    if (iconEl) iconEl.style.color = accentColor;
+    localStorage.setItem("orya_font_color", accentColor);
+  }
+  localStorage.setItem("orya_font_family", fontValue);
+}
+
+function applyOryaTheme(themeName) {
+  document.body.classList.remove("theme-emerald-black", "theme-red-black", "theme-blue-black");
+  if (themeName) {
+    document.body.classList.add(themeName);
+    localStorage.setItem("orya_theme_name", themeName);
+    const preset = ORYA_THEME_FONTS[themeName];
+    if (preset) {
+      applyOryaFont(preset.font, preset.color);
+      const sel = document.getElementById("oryaSidebarFontSelect");
+      if (sel) sel.value = preset.font;
+    }
+  }
+}
+
+function applyOryaAboutLang(lang) {
+  const activeLang = lang || localStorage.getItem("orya_lang") || localStorage.getItem("lang") || "fa";
+  const dict = ORYA_ABOUT_TRANSLATIONS[activeLang] || ORYA_ABOUT_TRANSLATIONS.fa;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+function initOryaSidebarFontControl() {
+  const sidebar = document.querySelector(".sidebar");
+  if (!sidebar || document.getElementById("oryaSidebarFontBox")) return;
+
+  const box = document.createElement("div");
+  box.id = "oryaSidebarFontBox";
+  box.className = "sidebar-font-box";
+
+  const icon = document.createElement("span");
+  icon.id = "oryaSidebarFontIcon";
+  icon.className = "sidebar-font-icon";
+  icon.textContent = "Aa";
+
+  const select = document.createElement("select");
+  select.id = "oryaSidebarFontSelect";
+  select.className = "sidebar-font-select";
+  select.setAttribute("aria-label", "Select Font");
+
+  ORYA_FONT_OPTIONS.forEach((optData) => {
+    const opt = document.createElement("option");
+    opt.value = optData.value;
+    opt.textContent = optData.label;
+    opt.dataset.color = optData.color;
+    select.appendChild(opt);
+  });
+
+  const savedTheme = localStorage.getItem("orya_theme_name") || "theme-emerald-black";
+  applyOryaTheme(savedTheme);
+
+  const savedFont = localStorage.getItem("orya_font_family");
+  const savedColor = localStorage.getItem("orya_font_color");
+  if (savedFont) {
+    select.value = savedFont;
+    applyOryaFont(savedFont, savedColor || "#34d399");
+  }
+
+  select.addEventListener("change", (e) => {
+    const chosen = e.target.selectedOptions[0];
+    applyOryaFont(e.target.value, chosen ? chosen.dataset.color : "#34d399");
+  });
+
+  box.appendChild(icon);
+  box.appendChild(select);
+
+  const bottomSection = sidebar.querySelector(".sidebar-bottom");
+  if (bottomSection) {
+    bottomSection.prepend(box);
+  } else {
+    sidebar.appendChild(box);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  initOryaSidebarFontControl();
+  const langSelect = document.getElementById("sideLang");
+  const initialLang = (langSelect && langSelect.value) || localStorage.getItem("orya_lang") || "fa";
+  applyOryaAboutLang(initialLang);
+
+  if (langSelect) {
+    langSelect.addEventListener("change", (e) => {
+      localStorage.setItem("orya_lang", e.target.value);
+      applyOryaAboutLang(e.target.value);
+    });
+  }
+});
+
