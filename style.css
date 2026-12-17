@@ -102,3 +102,140 @@ table.cyber-table th{background:rgba(8,22,46,.82);color:#a7f3d0;font-size:.75rem
 @media(max-width:860px){.mobile-menu-btn{display:grid}.collapse-btn-desktop{display:none}.sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;transform:translateX(-105%);width:var(--sw)!important}html[dir="rtl"] .sidebar{transform:translateX(105%)}.app-shell.mobile-open .sidebar{transform:translateX(0)}.sidebar-backdrop.open{display:block;position:fixed;inset:0;background:rgba(2,6,16,.68);z-index:35}}
 @media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.ice-backdrop,.no-print{display:none!important}body{background:#fff;color:#0f172a}.glass-card{background:#fff;color:#0f172a;border:1px solid #cbd5e1;box-shadow:none}}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Rubik:wght@500;700;800&family=Vazirmatn:wght@400;600;700;800&display=swap');
+
+:root {
+  --bg-dark: #050807;
+  --bg-card: rgba(10, 20, 16, 0.88);
+  --accent-main: #10b981;
+  --accent-bright: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.18);
+  --border-accent: rgba(52, 211, 153, 0.35);
+  --font-active: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  --font-color-grad: linear-gradient(90deg, #a7f3d0, #34d399, #2dd4bf);
+}
+
+body.theme-emerald-black {
+  --bg-dark: #050807;
+  --bg-card: rgba(10, 20, 16, 0.88);
+  --accent-main: #10b981;
+  --accent-bright: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.18);
+  --border-accent: rgba(52, 211, 153, 0.35);
+  --font-active: 'Vazirmatn', system-ui, sans-serif;
+  --font-color-grad: linear-gradient(90deg, #a7f3d0, #34d399, #2dd4bf);
+}
+
+body.theme-red-black {
+  --bg-dark: #090506;
+  --bg-card: rgba(24, 10, 13, 0.88);
+  --accent-main: #ef4444;
+  --accent-bright: #f87171;
+  --accent-soft: rgba(239, 68, 68, 0.18);
+  --border-accent: rgba(248, 113, 113, 0.35);
+  --font-active: 'Cairo', 'Vazirmatn', sans-serif;
+  --font-color-grad: linear-gradient(90deg, #fecaca, #f87171, #fb923c);
+}
+
+body.theme-blue-black {
+  --bg-dark: #050811;
+  --bg-card: rgba(10, 18, 34, 0.88);
+  --accent-main: #3b82f6;
+  --accent-bright: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --border-accent: rgba(96, 165, 250, 0.35);
+  --font-active: 'Rubik', 'Vazirmatn', sans-serif;
+  --font-color-grad: linear-gradient(90deg, #bfdbfe, #60a5fa, #38bdf8);
+}
+
+body, body * {
+  font-family: var(--font-active);
+}
+
+body {
+  background: radial-gradient(circle at top, var(--accent-soft), var(--bg-dark) 65%);
+  color: #f1f5f9;
+}
+
+.sidebar, .glass-card {
+  background: var(--bg-card);
+  border-color: var(--border-accent);
+}
+
+.btn-primary, .nav-item-link.active {
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent-main));
+  color: #04100a;
+}
+
+.nav-icon, .brand-name {
+  color: var(--accent-bright);
+}
+
+.brand-name, .page-title-wrap h1, .section-heading h2 {
+  background: var(--font-color-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sidebar .nav-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--accent-bright);
+}
+
+.sidebar .support-link span:first-child {
+  font-size: 1.25rem;
+  width: 24px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--accent-bright);
+}
+
+.sidebar .nav-item-link {
+  gap: 14px;
+  padding: 12px 14px;
+  font-size: 0.98rem;
+}
+
+.topbar .icon-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+}
+
+.stat-card-top span:last-child {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.sidebar-font-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-font-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--accent-bright);
+  font-weight: 800;
+}
+
+.sidebar-font-select {
+  flex: 1;
+  background: rgba(10, 15, 20, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.88rem;
+}
