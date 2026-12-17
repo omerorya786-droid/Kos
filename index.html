@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORYA SCANNER PRO 2026 — Dashboard</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body>
+<script src="app.js"></script>
+<script>
+const c=ORYA.build("dashboard","nav.dashboard");
+c.innerHTML=`<div class="honesty-banner"><span>ⓘ</span><p data-i18n="hn"></p></div>
+<section class="grid-4 mt-18">
+  <div class="glass-card interactive"><div class="stat-card-top"><span class="stat-label">Total Scans</span><span>◈</span></div><div class="stat-value" id="sTot">0</div></div>
+  <div class="glass-card interactive"><div class="stat-card-top"><span class="stat-label">Low Risk</span><span>✓</span></div><div class="stat-value safe" id="sSafe">0</div></div>
+  <div class="glass-card interactive"><div class="stat-card-top"><span class="stat-label">Suspicious</span><span>!</span></div><div class="stat-value suspicious" id="sSusp">0</div></div>
+  <div class="glass-card interactive"><div class="stat-card-top"><span class="stat-label">High Risk</span><span>⛨</span></div><div class="stat-value danger" id="sDang">0</div></div>
+</section>
+<section class="grid-2 mt-18">
+  <div class="glass-card interactive">
+    <div class="section-heading"><h2>⚡ Quick Check</h2><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" id="tSafe">Demo Safe</button><button class="btn btn-ghost btn-sm" id="tRisk">Demo Risk</button></div></div>
+    <form id="qForm" class="input-group"><input id="qInp" class="cyber-input" placeholder="https://example.com" required><button class="btn btn-primary">Scan</button></form>
+    <div id="qOut" class="mt-14"></div>
+  </div>
+  <div class="glass-card interactive">
+    <div class="section-heading"><h2>🔑 Strong Password Generator</h2><button class="btn btn-ghost btn-sm" id="pwdBtn">Generate</button></div>
+    <div class="input-group"><input id="pwdOut" class="cyber-input url-mono" readonly placeholder="Click Generate..."><button class="btn btn-primary btn-sm" id="pwdCopy">Copy</button></div>
+    <p class="stat-note mt-14" id="tipTxt"></p>
+  </div>
+</section>
+<section class="glass-card mt-18" id="threat">
+  <div class="section-heading"><h2>⛨ Threat Center & Recent Activity</h2><a href="history.html" class="btn btn-ghost btn-sm">Full History</a></div>
+  <div class="table-wrap"><table class="cyber-table"><thead><tr><th>URL</th><th>Score</th><th>Risk</th><th>Date</th></tr></thead><tbody id="recBody"></tbody></table></div>
+</section>`;
+const draw=()=>{
+  const h=ORYA.getHist(),p=ORYA.I18N[ORYA.getLang()];
+  sTot.textContent=h.length;sSafe.textContent=h.filter(x=>x.riskLevel==="safe").length;sSusp.textContent=h.filter(x=>x.riskLevel==="suspicious").length;sDang.textContent=h.filter(x=>x.riskLevel==="danger").length;
+  const t=ORYA.TIPS[ORYA.getLang()];tipTxt.textContent="💡 "+t[Math.floor(Math.random()*t.length)];
+  recBody.innerHTML=h.slice(0,6).map(x=>`<tr><td class="url-mono">${ORYA.maskUrl(x.url)}</td><td><b>${x.score}</b>/100</td><td><span class="risk-pill ${x.riskLevel}">${p.risk[x.riskLevel]}</span></td><td style="color:var(--mut)">${new Date(x.scannedAt).toLocaleString()}</td></tr>`).join("")||`<tr><td colspan="4" style="color:var(--mut)">${p.no}</td></tr>`;
+};
+const runQ=(u)=>{const r=ORYA.analyze(u),p=ORYA.I18N[ORYA.getLang()];if(!r.valid)return ORYA.toast("Invalid URL");ORYA.addRec(r);draw();qOut.innerHTML=`<div class="finding-item" style="justify-content:space-between"><span class="url-mono">${ORYA.maskUrl(r.url)}</span><span class="risk-pill ${r.riskLevel}">${p.risk[r.riskLevel]} (${r.score}/100)</span></div>`;};
+qForm.onsubmit=e=>{e.preventDefault();runQ(qInp.value);};
+tSafe.onclick=()=>{qInp.value="https://example.com";runQ(qInp.value);};
+tRisk.onclick=()=>{qInp.value="http://192.168.1.10/login-verify?redirect=account";runQ(qInp.value);};
+pwdBtn.onclick=()=>{pwdOut.value=ORYA.genPwd(18);};
+pwdCopy.onclick=()=>{if(pwdOut.value){navigator.clipboard?.writeText(pwdOut.value);ORYA.toast("Password copied!");}};
+document.addEventListener("orya:langchange",draw);draw();
+</script></body></html>
