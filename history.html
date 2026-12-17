@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORYA SCANNER PRO 2026 — History</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body>
+<script src="app.js"></script>
+<script>
+const c=ORYA.build("history","nav.history");
+c.innerHTML=`<section class="glass-card"><div class="section-heading"><h2>◷ Scan History</h2><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="eCsv">CSV</button><button class="btn btn-ghost btn-sm" id="eJson">JSON Backup</button><button class="btn btn-danger btn-sm" id="clr">Clear All</button></div></div>
+<div class="input-group"><input id="q" class="cyber-input" placeholder="Search URL..."><select id="rf" class="cyber-select" style="max-width:190px"><option value="all">All Risks</option><option value="safe">Low Risk</option><option value="suspicious">Suspicious</option><option value="danger">High Risk</option></select></div>
+<div class="table-wrap mt-18"><table class="cyber-table"><thead><tr><th>URL</th><th>Score</th><th>Risk</th><th>Date</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table></div></section>`;
+const draw=()=>{const p=ORYA.I18N[ORYA.getLang()],s=(q.value||"").toLowerCase(),r=rf.value,l=ORYA.getHist().filter(x=>(!s||x.url.toLowerCase().includes(s))&&(r==="all"||x.riskLevel===r));
+tb.innerHTML=l.map(x=>`<tr><td class="url-mono">${ORYA.maskUrl(x.url)}</td><td><b>${x.score}</b></td><td><span class="risk-pill ${x.riskLevel}">${p.risk[x.riskLevel]}</span></td><td style="color:var(--mut)">${new Date(x.scannedAt).toLocaleString()}</td><td><button class="btn btn-danger btn-sm" onclick="ORYA.delRec('${x.id}');draw();">Delete</button></td></tr>`).join("")||`<tr><td colspan="5" style="color:var(--mut)">${p.no}</td></tr>`;};
+q.oninput=draw;rf.onchange=draw;eCsv.onclick=ORYA.expCsv;eJson.onclick=ORYA.expJson;clr.onclick=()=>{ORYA.clearHist();draw();ORYA.toast("Cleared");};document.addEventListener("orya:langchange",draw);draw();
+</script></body></html>
