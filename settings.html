@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORYA SCANNER PRO 2026 — Settings</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body>
+<script src="app.js"></script>
+<script>
+const c=ORYA.build("settings","nav.settings");
+c.innerHTML=`<section class="grid-2"><div class="glass-card"><div class="section-heading"><h2>🌐 Language & Theme</h2></div>
+<select id="setLang" class="cyber-select" style="width:100%"><option value="en">English</option><option value="fa">فارسی دری</option><option value="ps">پښتو</option></select>
+<select id="setTheme" class="cyber-select mt-14" style="width:100%"><option value="dark">Cyber Emerald Dark</option><option value="ice">Brighter Frozen Ice</option></select>
+<select id="setMot" class="cyber-select mt-14" style="width:100%"><option value="full">Smooth Animations</option><option value="reduced">Reduce Animations</option></select></div>
+<div class="glass-card"><div class="section-heading"><h2>🛡 Privacy & Data</h2></div>
+<label class="finding-item"><input type="checkbox" id="sAuto"><span>Auto-save scans locally</span></label>
+<label class="finding-item mt-14"><input type="checkbox" id="sMask"><span>Mask URL paths in history</span></label>
+<button class="btn btn-danger btn-sm mt-14" id="wBtn">Wipe Local Data</button></div></section>`;
+setLang.value=ORYA.getLang();setTheme.value=localStorage.getItem(ORYA.K.THEME)||"dark";setMot.value=localStorage.getItem(ORYA.K.MOTION)||"full";
+sAuto.checked=localStorage.getItem(ORYA.K.AUTO)!=="false";sMask.checked=localStorage.getItem(ORYA.K.MASK)==="true";
+setLang.onchange=e=>ORYA.setLang(e.target.value);
+setTheme.onchange=e=>{localStorage.setItem(ORYA.K.THEME,e.target.value);ORYA.applyPrefs();ORYA.toast("Theme saved");};
+setMot.onchange=e=>{localStorage.setItem(ORYA.K.MOTION,e.target.value);ORYA.applyPrefs();ORYA.toast("Saved");};
+sAuto.onchange=e=>localStorage.setItem(ORYA.K.AUTO,String(e.target.checked));
+sMask.onchange=e=>localStorage.setItem(ORYA.K.MASK,String(e.target.checked));
+wBtn.onclick=()=>{ORYA.clearHist();ORYA.toast("Data wiped");};
+</script></body></html>
